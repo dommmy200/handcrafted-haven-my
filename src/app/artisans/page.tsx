@@ -1,10 +1,11 @@
 'use client';
 
 import Link from 'next/link';
+import Image from 'next/image';
 import { useState, useMemo } from 'react';
 
 const ArtisansPage = () => {
-  const artisans = [
+  const artisans = useMemo(() => [
     {
       id: 1,
       name: 'Sarah Martinez',
@@ -128,7 +129,7 @@ const ArtisansPage = () => {
       reviewsCount: 95,
       image: 'https://images.unsplash.com/photo-1508214751196-bcfd4ca60f91?w=300&h=300&fit=crop&crop=faces',
     },
-  ];
+  ], []);
 
   const specialties = ['All', 'Ceramic Artist', 'Jewelry Designer', 'Textile Artist', 'Woodworker', 'Glass Artist', 'Leather Craftsman', 'Painter', 'Candle Maker', 'Print Artist', 'Botanical Artist'];
   const sortOptions = ['Featured', 'Rating', 'Experience', 'Products', 'Location'];
@@ -211,7 +212,7 @@ const ArtisansPage = () => {
             </Link>
           </div>
           <div className="w-64 h-64 rounded-2xl overflow-hidden bg-white/10 flex-shrink-0">
-            <img
+            <Image
               src="https://images.unsplash.com/photo-1438761681033-6461ffad8d80?w=300&h=300&fit=crop&crop=faces"
               alt="Sarah Martinez"
               className="w-full h-full object-cover"
@@ -285,7 +286,7 @@ const ArtisansPage = () => {
               
               {/* Profile Image */}
               <div className="w-24 h-24 rounded-full mx-auto mb-4 overflow-hidden border-2 border-primary-200">
-                <img 
+                <Image 
                   src={artisan.image} 
                   alt={artisan.name}
                   className="w-full h-full object-cover"

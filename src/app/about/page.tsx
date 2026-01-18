@@ -1,4 +1,5 @@
 import type { Metadata } from 'next';
+import Link from 'next/link';
 
 export const metadata: Metadata = {
   title: 'About Us - Handcrafted Haven',
@@ -99,18 +100,18 @@ export default function AboutPage() {
             handmade treasures, we invite you to be part of the Handcrafted Haven community.
           </p>
           <div className="flex flex-col sm:flex-row gap-4 justify-center">
-            <a 
+            <Link 
               href="/products" 
               className="bg-primary-600 text-white px-8 py-3 rounded-lg hover:bg-primary-700 transition-colors"
             >
               Browse Products
-            </a>
-            <a 
+            </Link>
+            <Link 
               href="/become-seller" 
               className="border border-primary-600 text-primary-600 px-8 py-3 rounded-lg hover:bg-primary-50 transition-colors"
             >
               Become a Seller
-            </a>
+            </Link>
           </div>
         </div>
       </div>
